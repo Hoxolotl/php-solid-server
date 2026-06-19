@@ -1,3 +1,9 @@
+docker compose exec -w /opt/solid/ solid cp config.php.example config.php
+docker compose exec -w /opt/solid/ solid chown -R www-data:www-data keys pods profiles db
+docker compose exec -u www-data -i -w /opt/solid/ solid php init.php
+docker compose exec -w /opt/solid/ solid chown -R www-data:www-data keys pods profiles db
+
+
 # Standalone PHP Solid Server
 
 This project is a standalone Solid Server.
@@ -20,17 +26,18 @@ Run the following commands to set up the container (replace 'solid' below with t
 Note: Update the values in the config.php file where needed befure running the init script.
 
 ```sh
-docker exec -w /opt/solid/ solid cp config.php.example config.php
-docker exec -u www-data -i -w /opt/solid/ solid php init.php
-docker exec -w /opt/solid/ solid chown -R www-data:www-data keys pods profiles db
+docker compose exec -w /opt/solid/ solid cp config.php.example config.php
+docker compose exec -w /opt/solid/ solid chown -R www-data:www-data keys pods profiles db
+docker compose exec -u www-data -i -w /opt/solid/ solid php init.php
+docker compose exec -w /opt/solid/ solid chown -R www-data:www-data keys pods profiles db
 ```
 
 Now add the following host to your `/etc/hosts` file:
 ```
-127.0.0.1   solid.local
+127.0.0.1   solid.local storage.solid.local id-alice.solid.local storage-alice.solid.local id-bob.solid.local storage-bob.solid.local 
 ```
 
-And browser to `https://solid.local/`. After you register a new account, you'll get an identity and storage hostname, add these to `/etc/hosts` as well, e.g:
+And browse to `https://solid.local/`. After you register a new account, you'll get an identity and storage hostname, add these to `/etc/hosts` as well, e.g:
 ```
 127.0.0.1   id-d1f0e8c54e755cb45b61ee8e9dad00fe.solid.local storage-d1f0e8c54e755cb45b61ee8e9dad00fe.solid.local
 ```
